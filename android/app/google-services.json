@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "647887220220",
+    "project_id": "sfa-app-revises",
+    "storage_bucket": "sfa-app-revises.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:647887220220:android:fc9603194f869fa0505679",
+        "android_client_info": {
+          "package_name": "com.example.sfa_app_revised"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBs6vPjAcjBI1rYh57Q7A6-KngynbRo_o4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
