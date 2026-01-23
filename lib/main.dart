@@ -104,7 +104,7 @@ class MyApp extends StatelessWidget {
       /// 🔹 Home Scr
       //home: const MascotIntroScreen(),
       //
-      //home: const OtpVerifyScreen(),
+      home: const OtpVerifyScreen(),
       //home: const SetMpinScreen(),
       // home: MpinLoginScreen(),
       //home: const ResetMpinScreen(),
@@ -133,7 +133,7 @@ class MyApp extends StatelessWidget {
       //home: TourSummaryTabletScreen(), //pending
       // home: SelectLocationTablet(),
       // home: TourDetailsScreen(),
-      home: MyTeamTourPlansScreen(),
+      // home: MyTeamTourPlansScreen(),
       //home: ManageTourPlansScreen(),
       //home: ApproveRejectToursScreen(),
       //home: PerformanceAnalyticsScreen(),

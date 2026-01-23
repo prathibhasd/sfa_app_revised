@@ -875,12 +875,12 @@ class _ManageTourPlansScreenState extends State<ManageTourPlansScreen> {
             child: ElevatedButton(
               onPressed: _selectedTourIndices.isNotEmpty
                   ? () {
-                      Navigator.push(
+                      /* Navigator.push(
                         context,
                         MaterialPageRoute(
                           builder: (context) => MyTeamTourPlansScreen(),
                         ),
-                      );
+                      );*/
                       // Handle approve
                     }
                   : null,
@@ -912,12 +912,12 @@ class _ManageTourPlansScreenState extends State<ManageTourPlansScreen> {
           Expanded(
             child: ElevatedButton(
               onPressed: () {
-                Navigator.push(
+                /* Navigator.push(
                   context,
                   MaterialPageRoute(
                     builder: (context) => MyTeamTourPlansScreen(),
                   ),
-                );
+                );*/
                 // Handle approve all
               },
               style: ElevatedButton.styleFrom(

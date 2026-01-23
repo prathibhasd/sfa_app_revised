@@ -863,12 +863,9 @@ class _TourDetailsScreenState extends State<TourDetailsScreen>
         ],
       ),
       child: Wrap(
-        spacing: _responsiveSpacing(context, 8), // horizontal gap
-        runSpacing: _responsiveSpacing(
-          context,
-          8,
-        ), // vertical gap (when wrapped)
-        alignment: WrapAlignment.start,
+        spacing: _responsiveSpacing(context, 12),
+        runSpacing: _responsiveSpacing(context, 8),
+        alignment: WrapAlignment.spaceBetween,
         children: [
           /// View Performance
           OutlinedButton(
@@ -880,7 +877,7 @@ class _TourDetailsScreenState extends State<TourDetailsScreen>
             },
             style: OutlinedButton.styleFrom(
               padding: EdgeInsets.symmetric(
-                horizontal: _responsiveSpacing(context, 16),
+                horizontal: _responsiveSpacing(context, 18),
                 vertical: _responsiveSpacing(context, 14),
               ),
               side: const BorderSide(color: AppColors.darkPurple, width: 1.5),
@@ -890,8 +887,6 @@ class _TourDetailsScreenState extends State<TourDetailsScreen>
             ),
             child: Text(
               'View Performance',
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
               style: TextStyle(
                 fontSize: _responsiveFontSize(context, 14),
                 fontWeight: FontWeight.w600,
@@ -902,15 +897,10 @@ class _TourDetailsScreenState extends State<TourDetailsScreen>
 
           /// Reject Tour
           OutlinedButton(
-            onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (_) => ManageTourPlansScreen()),
-              );
-            },
+            onPressed: () {},
             style: OutlinedButton.styleFrom(
               padding: EdgeInsets.symmetric(
-                horizontal: _responsiveSpacing(context, 16),
+                horizontal: _responsiveSpacing(context, 18),
                 vertical: _responsiveSpacing(context, 14),
               ),
               side: const BorderSide(color: Colors.red, width: 1.5),
@@ -920,8 +910,6 @@ class _TourDetailsScreenState extends State<TourDetailsScreen>
             ),
             child: Text(
               'Reject Tour',
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
               style: TextStyle(
                 fontSize: _responsiveFontSize(context, 14),
                 fontWeight: FontWeight.w600,
@@ -941,7 +929,7 @@ class _TourDetailsScreenState extends State<TourDetailsScreen>
             style: ElevatedButton.styleFrom(
               backgroundColor: Colors.green,
               padding: EdgeInsets.symmetric(
-                horizontal: _responsiveSpacing(context, 18),
+                horizontal: _responsiveSpacing(context, 20),
                 vertical: _responsiveSpacing(context, 14),
               ),
               shape: RoundedRectangleBorder(
@@ -951,8 +939,6 @@ class _TourDetailsScreenState extends State<TourDetailsScreen>
             ),
             child: Text(
               'Approve Tour',
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
               style: TextStyle(
                 fontSize: _responsiveFontSize(context, 14),
                 fontWeight: FontWeight.w600,
@@ -964,6 +950,135 @@ class _TourDetailsScreenState extends State<TourDetailsScreen>
       ),
     );
   }
+
+  /* Widget _buildActionButtons(BuildContext context) {
+    return Container(
+      padding: EdgeInsets.only(
+        left: _responsiveSpacing(context, 16),
+        right: _responsiveSpacing(context, 16),
+        top: _responsiveSpacing(context, 12),
+        bottom:
+            MediaQuery.of(context).padding.bottom +
+            _responsiveSpacing(context, 12),
+      ),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.1),
+            blurRadius: 10,
+            offset: const Offset(0, -2),
+          ),
+        ],
+      ),
+      child: Row(
+        children: [
+          /// View Performance
+          Expanded(
+            child: OutlinedButton(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => PerformanceAnalyticsScreen(),
+                  ),
+                );
+              },
+              style: OutlinedButton.styleFrom(
+                padding: EdgeInsets.symmetric(
+                  horizontal: _responsiveSpacing(context, 16),
+                  vertical: _responsiveSpacing(context, 14),
+                ),
+                side: const BorderSide(color: AppColors.darkPurple, width: 1.5),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8),
+                ),
+              ),
+              child: Text(
+                'View Performance',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: _responsiveFontSize(context, 14),
+                  fontWeight: FontWeight.w600,
+                  color: AppColors.darkPurple,
+                ),
+              ),
+            ),
+          ),
+
+          SizedBox(width: _responsiveSpacing(context, 8)),
+
+          /// Reject Tour
+          Expanded(
+            child: OutlinedButton(
+              onPressed: () {
+                /* Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => ManageTourPlansScreen()),
+                );*/
+              },
+              style: OutlinedButton.styleFrom(
+                padding: EdgeInsets.symmetric(
+                  horizontal: _responsiveSpacing(context, 16),
+                  vertical: _responsiveSpacing(context, 14),
+                ),
+                side: const BorderSide(color: Colors.red, width: 1.5),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8),
+                ),
+              ),
+              child: Text(
+                'Reject Tour',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: _responsiveFontSize(context, 14),
+                  fontWeight: FontWeight.w600,
+                  color: Colors.red,
+                ),
+              ),
+            ),
+          ),
+
+          SizedBox(width: _responsiveSpacing(context, 8)),
+
+          /// Approve Tour
+          Expanded(
+            child: ElevatedButton(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => ApproveRejectToursScreen()),
+                );
+              },
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.green,
+                padding: EdgeInsets.symmetric(
+                  horizontal: _responsiveSpacing(context, 18),
+                  vertical: _responsiveSpacing(context, 14),
+                ),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                elevation: 0,
+              ),
+              child: Text(
+                'Approve Tour',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: _responsiveFontSize(context, 14),
+                  fontWeight: FontWeight.w600,
+                  color: Colors.white,
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }*/
 
   /*Widget _buildActionButtons(BuildContext context) {
     return Container(
